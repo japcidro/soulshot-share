@@ -79,6 +79,21 @@
     })
   }
   function count(action) { call({ action: action, source: source }).catch(function () { /* a missed count is not the visitor's problem */ }) }
+  /* The Meta pixel ------------------------------------------------------- */
+  // Loads only when an id is set in index.html, and never on a developer's
+  // machine. It reports the page view here and the sign-up in track() below,
+  // which is what lets an ad campaign count and optimise for joins.
+  if (CFG.metaPixel && /^\d+$/.test(CFG.metaPixel) && !isLocal && !window.fbq) {
+    (function (f, b, e, v, n, t, s) {
+      n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }
+      if (!f._fbq) f._fbq = n
+      n.push = n; n.loaded = true; n.version = '2.0'; n.queue = []
+      t = b.createElement(e); t.async = true; t.src = v
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js')
+    window.fbq('init', CFG.metaPixel)
+    window.fbq('track', 'PageView')
+  }
   function track(name) {
     // Fires only once the pixels are installed; until then this is a no-op.
     try { if (window.ttq) window.ttq.track(name) } catch (e) { /* ignore */ }
