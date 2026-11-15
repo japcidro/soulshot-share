@@ -85,6 +85,9 @@
     </div>
 
     <div class="stage" id="listen">
+      <!-- On wide screens this is drawn as a phone: what the app plays sits inside it,
+           what the person said and the choices stay outside. On a phone it has no frame. -->
+      <div class="device">
       <div class="orb-live" aria-hidden="true">
         <svg viewBox="0 0 400 400" role="presentation">
           <defs>
@@ -119,8 +122,6 @@
         </svg>
       </div>
 
-      <p class="told" id="said" hidden></p>
-
       <div class="screen">
         <h2 class="ask" id="ask"
             data-prayer="What are you carrying today?"
@@ -137,6 +138,9 @@
         <span class="left" id="left" aria-hidden="true"></span>
       </div>
       <p class="piece" id="piece" hidden></p>
+      </div>
+
+      <p class="told" id="said" hidden></p>
 
       <div class="chips" role="group" aria-label="Pick one to hear the minute the app made for it">
         <button class="chip" type="button" data-sample="behind" aria-pressed="false">I feel behind</button>
