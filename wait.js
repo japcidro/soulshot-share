@@ -1,9 +1,13 @@
-/* soulshot.online — the waitlist page.
+/* soulshot.online — the home page.
  *
- * Three jobs: draw Sol's ring and move it with the voice, play the first
- * minute of a library piece with its words lighting up as they are spoken,
- * and take an email. Everything the page shows as a number comes back from
+ * Three jobs: draw Sol's ring and move it with the voice, play a sample shot
+ * with its words lighting up as they are spoken, and, until the app is on
+ * sale, take an email. Everything the page shows as a number comes back from
  * the `waitlist` Edge Function; nothing is invented here.
+ *
+ * `window.SOULSHOT.live` is true only in the launch build
+ * (`scripts/publish-site.sh --launch`), where the forms, the after-joining
+ * panel and the join dock are not in the page at all.
  */
 (function () {
   'use strict'
@@ -22,9 +26,6 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-only]'), function (el) {
     if (el.getAttribute('data-only').split(' ').indexOf(variant) < 0) el.hidden = true
-  })
-  Array.prototype.forEach.call(document.querySelectorAll('[data-appstore]'), function (a) {
-    if (CFG.appStore) a.href = CFG.appStore
   })
 
   /* Where the visitor came from ------------------------------------------ */
@@ -82,7 +83,8 @@
   /* The Meta pixel ------------------------------------------------------- */
   // Loads only when an id is set in index.html, and never on a developer's
   // machine. It reports the page view here and the sign-up in track() below,
-  // which is what lets an ad campaign count and optimise for joins.
+  // which is what lets an ad campaign count and optimise for joins. The
+  // privacy page ("This website") describes exactly this; keep the two in step.
   if (CFG.metaPixel && /^\d+$/.test(CFG.metaPixel) && !isLocal && !window.fbq) {
     (function (f, b, e, v, n, t, s) {
       n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }
@@ -283,7 +285,7 @@
     lineEls.forEach(function (p) { p.className = 'done' })
     chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false') })
     hint.hidden = false
-    hint.textContent = joined() ? 'Tap another to hear it.' : 'That came from two sentences. Yours would be about your day.'
+    hint.textContent = joined() || CFG.live ? 'Tap another to hear it.' : 'That came from two sentences. Yours would be about your day.'
   })
   voice.addEventListener('error', function () {
     if (!current) return
@@ -341,7 +343,7 @@
     })
     var done = panel.querySelector('[data-share-done]')
     panel.querySelector('[data-share]').addEventListener('click', function () {
-      var data = { title: 'SoulShot', text: 'A one-minute audio made for you every morning. Opening soon.', url: shareUrl() }
+      var data = { title: 'SoulShot', text: 'A minute of audio made for you every morning. Coming soon to the App Store.', url: shareUrl() }
       if (navigator.share) {
         navigator.share(data).catch(function () { /* closed the sheet */ })
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -361,7 +363,7 @@
       }
     })
     forms = []
-    dock.classList.remove('show')
+    if (dock) dock.classList.remove('show')
     document.body.classList.remove('has-dock')
     if (focus) panel.focus({ preventScroll: false })
   }
@@ -403,11 +405,11 @@
     })
   })
 
-  if (joined() && !CFG.live) showAfter(forms[0], false)
+  if (joined() && forms.length) showAfter(forms[0], false)
 
   /* The dock: the button within reach once the first form is off screen -- */
   var firstForm = forms[0]
-  if (firstForm && !CFG.live && 'IntersectionObserver' in window) {
+  if (dock && firstForm && 'IntersectionObserver' in window) {
     var lastForm = forms[forms.length - 1]
     var seen = { first: true, last: false }
     var update = function () { if (forms.length) dock.classList.toggle('show', !seen.first && !seen.last) }
@@ -418,5 +420,16 @@
       var field = lastForm.querySelector('input[type="email"]')
       setTimeout(function () { field.focus({ preventScroll: true }) }, reduceMotion ? 0 : 450)
     })
+  }
+  // Launch build: the dock holds the App Store button, shown while neither of
+  // the page's own two buttons is on screen.
+  var gets = Array.prototype.slice.call(document.querySelectorAll('.get'))
+  if (dock && CFG.live && gets.length && 'IntersectionObserver' in window) {
+    var onScreen = gets.map(function () { return true })
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { onScreen[gets.indexOf(e.target)] = e.isIntersecting })
+      dock.classList.toggle('show', onScreen.indexOf(true) < 0)
+    })
+    gets.forEach(function (g) { io.observe(g) })
   }
 })()

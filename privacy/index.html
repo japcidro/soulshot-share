@@ -6,12 +6,13 @@
 <title>Privacy Policy · SoulShot</title>
 <meta name="description" content="What SoulShot keeps about you, why, who else sees it, and how you get rid of it.">
 <link rel="canonical" href="https://soulshot.online/privacy/">
-<meta name="theme-color" content="#FFF4E6">
+<meta name="theme-color" content="#FBFAFC">
 <link rel="icon" href="../img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400;0,9..144,500;1,9..144,400&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
@@ -22,16 +23,16 @@
     <div class="nav-links">
       <a class="plain" href="../terms/">Terms</a>
       <a class="plain" href="../support/">Support</a>
-      <a class="btn sm" href="https://apps.apple.com/app/id6813150517">Get the app</a>
+      <a class="btn sm" href="../">Join the waitlist</a>
     </div>
   </nav>
 </header>
 
 <main class="narrow doc">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated October 20, 2026</p>
+  <p class="updated">Last updated November 20, 2026</p>
 
-  <p class="lede">SoulShot makes you a short spoken audio clip each day, a prayer, a push, or a picture of where you are going, written from what you tell it. That only works if the app knows things about you, so this policy is specific about what it keeps, why, who else sees it, and how you get rid of it.</p>
+  <p class="lede">SoulShot makes you a spoken audio clip of about a minute each day, a prayer, a push, or a picture of where you are going, written from what you tell it. That only works if the app knows things about you, so this policy is specific about what it keeps, why, who else sees it, and how you get rid of it. It covers the SoulShot app for iPhone and this website, soulshot.online.</p>
 
   <h2>What we collect</h2>
 
@@ -42,7 +43,7 @@
   <p>What you tell us when you set up the app and afterwards: your first name, what you need right now, the kind of shot you want (prayer, motivation or manifestation), your faith tradition if you share it, what you are working on or struggling with, the voice you chose, and the moments of the day you want a shot.</p>
 
   <h3>What you say to Sol</h3>
-  <p>The entries you type or speak in the thread. If you speak, the recording is transcribed to text and the audio is not kept. From these entries the app pulls out facts to remember about you (a person you mentioned, a date that matters, something you are afraid of) so later shots can be about your actual life.</p>
+  <p>The entries you type or speak in the thread. If you speak, the recording is sent to be transcribed to text and we do not keep the audio. From these entries the app pulls out facts to remember about you (a person you mentioned, a date that matters, something you are afraid of) so later shots can be about your actual life.</p>
 
   <h3>Your shots</h3>
   <p>The script and the audio of every shot made for you, whether you played it, how you reacted to it, and your streak.</p>
@@ -66,18 +67,32 @@
   <h2>Who else sees it</h2>
   <p>Each of these companies receives only what its job needs:</p>
   <ul>
-    <li><strong>OpenAI</strong> receives your answers and entries to write your shots, Sol’s replies and the cards, to transcribe what you speak, and to check entries for signs that you may be in crisis.</li>
-    <li><strong>ElevenLabs</strong> receives the text of each shot to turn it into speech.</li>
+    <li><strong>Anthropic</strong> (Claude) writes Sol’s replies, your shots and your cards. To do that it receives, as text, what you have told the app: your setup answers, the entries you typed or spoke, and what Sol has remembered about you.</li>
+    <li><strong>OpenAI</strong> turns what you speak into text, so it receives your voice recordings when you use the mic; we do not keep the audio. It also receives the text of your entries, to check them for signs that you may be in crisis and to pick out the facts Sol remembers. If Anthropic’s service is unavailable, OpenAI writes Sol’s replies and your shots instead, from the same text; if OpenAI’s is unavailable, Anthropic does the checking.</li>
+    <li><strong>ElevenLabs</strong> receives the finished text of each shot and reads it aloud in the voice you picked. That text can include your first name and things you told Sol. ElevenLabs never receives your voice.</li>
     <li><strong>Supabase</strong> stores your data and the audio files, encrypted at rest, and runs the code that talks to the services above.</li>
     <li><strong>Clerk</strong> handles sign-in.</li>
     <li><strong>Apple and RevenueCat</strong> handle your subscription and tell us whether it is active.</li>
     <li><strong>Sentry</strong> receives crash and error reports.</li>
     <li><strong>PostHog</strong> receives screen views and taps.</li>
-    <li><strong>Meta and TikTok</strong>, if you allow tracking, receive that the app was installed and that you signed up or subscribed, with your device’s advertising identifier and a hashed email, so we can tell which ads work. Never an entry, a shot, or anything you said.</li>
     <li><strong>Expo</strong> delivers the notifications our servers send, using a device token, never your entries.</li>
-    <li><strong>Anthropic</strong> writes the Library’s longer pieces. It never receives anything about you.</li>
   </ul>
   <div class="note">Your entries and shots travel encrypted and are stored encrypted. Only your own account can read them.</div>
+
+  <h2>Advertising and tracking</h2>
+  <p>The app shows you no ads and does not track you across other companies’ apps and websites. This version does not show the tracking permission prompt, does not use your device’s advertising identifier, and sends nothing to Meta, TikTok or any other advertising company. If a later version changes that, this policy will change first and the app will ask your permission.</p>
+  <p>This website is different in one way, described next: it loads Meta’s advertising pixel.</p>
+
+  <h2>This website</h2>
+
+  <h3>Visiting soulshot.online</h3>
+  <p>The site is hosted on GitHub Pages and loads its fonts from Google Fonts; both receive your IP address and browser details, as any web host does. The home page also loads Meta’s advertising pixel, which tells Meta that the page was opened and that someone joined the waitlist, so we can tell which of our ads people responded to. Meta gets that with its own cookies and your IP address. We do not send Meta the email address you type. The privacy, terms and support pages and shared-shot links do not load the pixel.</p>
+
+  <h3>The waitlist</h3>
+  <p>Until the app is on the App Store, soulshot.online has a waitlist. If you join it we keep your email address, the sample you played, your answers to the two questions the page asks after you join (which kind of minute you would play first, and whether the price is okay for you), and which link or campaign brought you. We use it to email you when the app opens and to see how many people want it. We also count home-page visits by day and by the link that brought them, without keeping anything about the visitor. We do not sell or share your address. To come off the list and have your address deleted, write to <a href="mailto:hello@soulshot.online">hello@soulshot.online</a>.</p>
+
+  <h3>A shared shot</h3>
+  <p>When you open a link to a shot someone shared, the page asks our servers for that one shot and plays it. It does not ask who you are.</p>
 
   <h2>Sharing a shot</h2>
   <p>If you share a shot, we create a public link to that one shot. Anyone with the link can listen to it, so share it as you would share the recording itself. Nothing else in your account is exposed by the link.</p>
@@ -88,13 +103,15 @@
   <h2>Your choices</h2>
   <ul>
     <li>Change your name, what you need, your voice and your moments any time under Profile.</li>
+    <li>See what Sol remembers under Profile → What Sol remembers, and delete any of it.</li>
     <li>Turn notifications off in your phone’s Settings.</li>
-    <li>Delete your account under Profile. This removes your account, every entry, every shot and its audio, and everything Sol remembered. It cannot be undone, and it does not cancel your subscription; do that in your Apple ID settings.</li>
+    <li>Delete your account in the app: Profile → Delete Account. This removes your account, every entry, every shot and its audio, and everything Sol remembered. It cannot be undone, and it does not cancel your subscription; do that in your Apple ID settings.</li>
+    <li>If you cannot open the app, write to <a href="mailto:hello@soulshot.online?subject=Delete%20my%20account">hello@soulshot.online</a> from the email address on your account and we will delete it for you, within 30 days.</li>
     <li>Ask us for a copy of your data, or to correct it, at the address below.</li>
   </ul>
 
   <h2>How long we keep it</h2>
-  <p>For as long as you have an account. Crash and usage reports are kept by Sentry and PostHog for up to 90 days. When you delete your account, your data is deleted from our systems at once; copies in backups expire within 30 days.</p>
+  <p>For as long as you have an account. Crash and usage reports are kept by Sentry and PostHog for up to 90 days. When you delete your account, your data is deleted from our systems at once; copies in backups expire within 30 days. A waitlist address is kept until you ask us to delete it.</p>
 
   <h2>Children</h2>
   <p>SoulShot is for people aged 13 and older. We do not knowingly collect information from anyone younger, and we delete it if we learn we have.</p>
@@ -103,7 +120,7 @@
   <p>When this policy changes in a way that matters, we update the date above and tell you in the app.</p>
 
   <h2>Contact</h2>
-  <p><a href="mailto:hello@soulshot.online?subject=Privacy">hello@soulshot.online</a></p>
+  <p>Questions, a copy of your data, a correction or a deletion: <a href="mailto:hello@soulshot.online?subject=Privacy">hello@soulshot.online</a>. A person reads every message.</p>
 
   <p class="copyright">© 2026 SoulShot. All rights reserved.</p>
 </main>

@@ -1,0 +1,14 @@
+{
+  "name": "SoulShot",
+  "short_name": "SoulShot",
+  "description": "A spoken audio of about a minute, made for you every morning.",
+  "start_url": "https://soulshot.online/",
+  "scope": "https://soulshot.online/",
+  "display": "browser",
+  "background_color": "#FAFAF8",
+  "theme_color": "#FBFAFC",
+  "icons": [
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
