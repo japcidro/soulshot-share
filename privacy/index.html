@@ -30,7 +30,7 @@
 
 <main class="narrow doc">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated November 20, 2026</p>
+  <p class="updated">Last updated December 7, 2026</p>
 
   <p class="lede">SoulShot makes you a spoken audio clip of about a minute each day, a prayer, a push, or a picture of where you are going, written from what you tell it. That only works if the app knows things about you, so this policy is specific about what it keeps, why, who else sees it, and how you get rid of it. It covers the SoulShot app for iPhone and this website, soulshot.online.</p>
 
@@ -73,6 +73,7 @@
     <li><strong>Supabase</strong> stores your data and the audio files, encrypted at rest, and runs the code that talks to the services above.</li>
     <li><strong>Clerk</strong> handles sign-in.</li>
     <li><strong>Apple and RevenueCat</strong> handle your subscription and tell us whether it is active.</li>
+    <li><strong>Meta</strong> receives the advertising events described under “Advertising and tracking”, and your identifiers only if you allowed tracking. RevenueCat tells Meta when a subscription starts or renews. This applies from version 1.0.7 of the app.</li>
     <li><strong>Sentry</strong> receives crash and error reports.</li>
     <li><strong>PostHog</strong> receives screen views and taps.</li>
     <li><strong>Expo</strong> delivers the notifications our servers send, using a device token, never your entries.</li>
@@ -80,8 +81,10 @@
   <div class="note">Your entries and shots travel encrypted and are stored encrypted. Only your own account can read them.</div>
 
   <h2>Advertising and tracking</h2>
-  <p>The app shows you no ads and does not track you across other companies’ apps and websites. This version does not show the tracking permission prompt, does not use your device’s advertising identifier, and sends nothing to Meta, TikTok or any other advertising company. If a later version changes that, this policy will change first and the app will ask your permission.</p>
-  <p>This website is different in one way, described next: it loads Meta’s advertising pixel.</p>
+  <p>The app shows you no ads. From version 1.0.7 it uses software from Meta, the company behind Facebook and Instagram, so we can learn which of our ads bring people to SoulShot. Meta is told that the app was installed and opened, and when someone finishes the setup questions, sees the subscription screen or subscribes. It is never sent what you write or say to Sol, your answers, or your shots.</p>
+  <p>After the setup questions the app asks for permission to track. If you allow it, Meta also receives your device’s advertising identifier, your account id and your email address, so it can match you to an ad you saw. If you say no, those identifiers are not sent and the app works the same. You can change your answer in Settings → Privacy &amp; Security → Tracking.</p>
+  <p>Versions of the app before 1.0.7 do not show the tracking prompt and send nothing to any advertising company. TikTok and other advertising companies receive nothing from any version.</p>
+  <p>This website also loads Meta’s advertising pixel, described next.</p>
 
   <h2>This website</h2>
 
